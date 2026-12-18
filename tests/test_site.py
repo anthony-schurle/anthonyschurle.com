@@ -20,10 +20,13 @@ class WebsiteTests(unittest.TestCase):
         ElementTree.parse(ROOT / "assets/mark.svg")
         html = (ROOT / "index.html").read_text(encoding="utf8")
         for content in ("mailto:as556@rice.edu", "https://github.com/anthony-schurle/Graft",
-                        "COMP 182", "COMP 140", 'for="differences"', 'id="differences"'):
+                        "COMP 182", "COMP 140", "finite model theory", "descriptive complexity",
+                        "structural graph theory"):
             self.assertIn(content, html)
-        self.assertEqual(html.count("<circle "), 12)
-        self.assertIn("#differences:checked", (ROOT / "styles/style.css").read_text(encoding="utf8"))
+        research = html.split('<section id="research"', 1)[1].split("</section>", 1)[0]
+        self.assertNotIn("?", research)
+        self.assertNotIn("<figure", html)
+        self.assertNotIn('id="differences"', html)
 
     def test_timer_and_service(self):
         timer = ConfigParser()

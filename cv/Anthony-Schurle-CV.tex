@@ -1,81 +1,93 @@
 % !TeX program = xelatex
-% Build from the cv directory. See README.md at the project root.
-\documentclass[10pt,letterpaper]{article}
-\usepackage[letterpaper,top=0.62in,bottom=0.52in,left=0.68in,right=0.68in]{geometry}
-\usepackage{fontspec,xcolor}
-\usepackage[unicode]{hyperref}
-\IfFileExists{../assets/fonts/DMSans_400Regular.ttf}{
-  \setmainfont{DMSans_400Regular.ttf}[Path=../assets/fonts/,BoldFont=DMSans_700Bold.ttf,ItalicFont=DMSans_400Regular_Italic.ttf]
-  \newfontfamily\displayfont{Lora_400Regular.ttf}[Path=../assets/fonts/]
-}{
-  \setmainfont{Latin Modern Sans}
-  \newfontfamily\displayfont{Latin Modern Roman}
-}
-\definecolor{ink}{HTML}{201E29}
-\definecolor{muted}{HTML}{504959}
-\definecolor{accent}{HTML}{56359A}
-\definecolor{hairline}{HTML}{CEC9D7}
-\hypersetup{pdftitle={Anthony Schurle | Curriculum Vitae},
-  pdfauthor={Anthony Schurle},pdfsubject={Theoretical computer science},
-  colorlinks=true,urlcolor=accent,linkcolor=accent}
+% Academic CV — Anthony Schurle
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{enumitem,titlesec}
+\usepackage[hidelinks,pdfauthor={Anthony Schurle},
+  pdftitle={Anthony Schurle | Curriculum Vitae}]{hyperref}
+
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0pt}
-\setlength{\emergencystretch}{1em}
-\newcommand{\sectionline}[1]{%
-  \par\vspace{13pt}%
-  {\displayfont\fontsize{14.6}{17}\selectfont #1\par}%
-  \vspace{5pt}{\color{hairline}\hrule height 0.55pt}\vspace{6.6pt}}
-\newcommand{\entry}[2]{\noindent #1\hfill{\color{muted}\small #2}\par}
-\newcommand{\tagline}[1]{{\color{muted}#1\par}}
-\newcommand{\sep}{\hspace{.5em}{\color{accent}·}\hspace{.5em}}
-\newcommand{\subgap}{\par\vspace{4pt}}
+\setlist[itemize]{leftmargin=13pt,topsep=3pt,itemsep=1.5pt,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{9.5pt}{4.8pt}
+\newcommand{\sep}{\enspace\textbar\enspace}
+\newcommand{\row}[2]{#1\hfill\mbox{#2}\par}
+
 \begin{document}
-\color{ink}\fontsize{10.65}{14.6}\selectfont\raggedright
-{\displayfont\fontsize{27}{31}\selectfont Anthony Schurle}\hfill{\color{accent}\bfseries Theoretical computer science}\par
-\vspace{5pt}
-{\small
-\href{mailto:as556@rice.edu}{as556@rice.edu}\sep
+
+{\LARGE\textbf{Anthony Schurle}}\par
+\vspace{2pt}
 \href{https://www.anthonyschurle.com/}{anthonyschurle.com}\sep
-\href{https://github.com/anthony-schurle}{github.com/anthony-schurle}\hfill Houston, TX\par}
+\href{mailto:as556@rice.edu}{as556@rice.edu}\sep
+\href{https://github.com/anthony-schurle}{github.com/anthony-schurle}\sep
+Houston, Texas
 
-\sectionline{Education}
-\entry{\textbf{Rice University}, Houston, TX}{Expected May 2028}
-Intended degrees\sep B.S. in Mathematics and B.A. in Computer Science\par
-\tagline{Cumulative GPA 3.78/4.00 as of December 17, 2026}
+\section*{Education}
+\row{\textbf{Rice University}}{Houston, Texas}
+\row{\textit{B.S. in Mathematics and B.A. in Computer Science (intended)}}{Expected May 2028}
+Cumulative GPA: 3.78/4.00 \textit{(as of December 17, 2026)}
 
-\sectionline{Research interests and reading}
-Finite model theory\sep Descriptive complexity\sep Structural graph theory\par
-\subgap
-\entry{\textbf{Supervised reading in graph theory}, Rice University}{Aug. 2026 – present}
-\textbf{Independent study in logic}\sep Herbert Enderton, \textit{An Introduction to Mathematical Logic}.\par
+\section*{Research Interests}
+Finite Model Theory \enspace\textperiodcentered\enspace
+Descriptive Complexity \enspace\textperiodcentered\enspace
+Structural Graph Theory
 
-\sectionline{Teaching experience}
-\textbf{Teaching assistant}, Rice University\par
-\entry{COMP 140\sep Computational Thinking}{Fall 2025 and Fall 2026}
-\entry{COMP 182\sep Algorithmic Thinking}{Spring 2026}
+\section*{Research \& Expository Work}
+\row{\textbf{Directed Reading in Structural Graph Theory}}{Aug. 2026 -- Present}
+\textit{Advisor: Prof. Illya V. Hicks, Rice University (CMOR)}
 
-\sectionline{Selected projects}
-\entry{\href{https://github.com/anthony-schurle/Graft}{\textbf{Graft}}\sep Interactive graph editor}{JavaScript, SVG}
-Built a browser tool for constructing graphs and testing examples. The editor updates connectivity, girth, diameter, and degree statistics after each edit and exports figures in SVG and PNG formats.\par
-\subgap
-\entry{\textbf{Epidemiological transmission mapping}}{Python}
-Weighted directed edges by Hamming distance between genetic sequences. Implemented Edmonds’ algorithm to find a minimum-weight rooted arborescence.\par
+\section*{Honors \& Awards}
+\row{\textbf{Trustee Distinguished Academic Scholarship}, Rice University}{Apr. 2024}
+\row{\textbf{President's Honor Roll}, Rice University}{Fall 2025}
 
-\sectionline{Selected coursework}
-\newcommand{\termrow}[2]{\makebox[6.8em][l]{\textbf{#1}}#2\par}
-\termrow{Fall 2026}{Automata, Formal Languages, and Computability (COMP~481)}
-\termrow{}{Reasoning About Algorithms (COMP~382), Introduction to Analysis I (MATH~321)}
-\termrow{}{Abstract Algebra I (MATH~356)}
-\subgap
-\termrow{Spring 2026}{General Topology (MATH~443), Graph Theory (MATH~468)}
-\termrow{}{Honors Linear Algebra (MATH~354), Number Theory (MATH~365)}
+\section*{Selected Coursework}
+\begin{minipage}[t]{0.487\linewidth}
+\raggedright
+\textbf{Computer Science}
+\begin{itemize}[label=\textopenbullet]
+  \item COMP 481: Automata, Formal Languages, and Computability
+  \item COMP 382: Reasoning About Algorithms
+\end{itemize}
+\vspace{4pt}
+\textbf{Independent Study}
+\begin{itemize}[label=\textopenbullet]
+  \item Mathematical Logic \textit{(Enderton)}
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.483\linewidth}
+\raggedright
+\textbf{Mathematics}
+\begin{itemize}[label=\textopenbullet]
+  \item MATH 468: Graph Theory \textit{(Diestel)}
+  \item MATH 443: General Topology \textit{(Munkres)}
+  \item MATH 321: Introduction to Analysis I
+  \item MATH 356: Abstract Algebra I
+  \item MATH 354: Honors Linear Algebra
+  \item MATH 365: Number Theory
+\end{itemize}
+\end{minipage}
 
-\sectionline{Honors and awards}
-\entry{\textbf{President’s Honor Roll}, Rice University}{Fall 2025}
-\entry{\textbf{Trustee Distinguished Academic Scholarship}, Rice University}{April 2024}
+\section*{Teaching Experience}
+\textbf{Rice University}, George R. Brown School of Engineering and Computing\par
+\row{\textbf{Teaching Assistant}\sep \textit{COMP 140: Computational Thinking}}{Fall 2025 and Fall 2026}
+\row{\textbf{Teaching Assistant}\sep \textit{COMP 182: Algorithmic Thinking}}{Spring 2026}
 
-\sectionline{Technical skills}
-\textbf{Languages}\sep Python, C, Java, JavaScript, SQL, RISC-V assembly, x86-64 assembly\par
-\textbf{Tools}\sep LaTeX, Git, GitHub, Docker, Linux, Blender\par
+\section*{Selected Projects}
+\href{https://github.com/anthony-schurle/Graft}{\textbf{Graft}} \textit{(Interactive Graph Editor)}\sep \textit{JavaScript, SVG}
+\begin{itemize}
+  \item Built an interactive editor for constructing finite graphs and tracking how their properties change as vertices and edges are added or removed.
+  \item Used breadth-first search to test connectivity and compute girth and diameter.
+  \item Implemented live degree statistics and export to SVG and PNG.
+\end{itemize}
+\vspace{2pt}
+\textbf{Epidemiological Transmission Mapping}\sep \textit{Python}
+\begin{itemize}
+  \item Modeled possible transmission paths as a complete directed graph, weighting each edge by the Hamming distance between genetic sequences.
+  \item Implemented Edmonds' algorithm to find a minimum-weight arborescence rooted at a specified source.
+\end{itemize}
+
+\section*{Technical Skills}
+\textbf{Languages:} Python, C, Java, JavaScript, SQL, RISC-V Assembly, x86-64 Assembly\\
+\textbf{Tools:} \LaTeX, Git, GitHub, Docker, Linux, Blender
 \end{document}

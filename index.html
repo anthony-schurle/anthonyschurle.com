@@ -30,46 +30,14 @@
   <main>
     <section id="research" aria-labelledby="interests-heading">
       <h2 id="interests-heading">Research interests</h2>
-      <p>I’m interested in finite model theory, descriptive complexity, and structural graph theory. For a graph property like connectivity, how much expressive power does a logic need to define it? How hard is it to decide algorithmically?</p>
+      <p>I’m interested in finite model theory, descriptive complexity, and structural graph theory.</p>
     </section>
     <section id="projects" aria-labelledby="graft">
       <div class="heading-row">
         <h2 id="graft">Graft</h2>
         <a class="source" href="https://github.com/anthony-schurle/Graft" aria-label="Graft source on GitHub">Source on GitHub <span aria-hidden="true">↗</span></a>
       </div>
-      <p>I built Graft to test examples from graph theory. Draw a graph, then add or remove an edge to see how its connectivity, girth, and diameter change.</p>
-      <figure>
-        <figcaption>Every vertex has degree two. Only the six-cycle is connected.</figcaption>
-        <input type="checkbox" id="differences" aria-controls="graphs" aria-describedby="change-note">
-        <label for="differences">Highlight changed edges</label>
-        <div class="graphs" id="graphs">
-          <div>
-            <svg viewBox="0 0 144 90" role="img" aria-label="One connected cycle of six vertices">
-              <path class="edges" d="M44 9 16 45 44 81 M100 9 128 45 100 81"/>
-              <path class="edges change removed" d="M44 9H100 M44 81H100"/>
-              <g class="vertices">
-                <circle cx="16" cy="45" r="5"/><circle cx="44" cy="9" r="5"/>
-                <circle cx="100" cy="9" r="5"/><circle cx="128" cy="45" r="5"/>
-                <circle cx="100" cy="81" r="5"/><circle cx="44" cy="81" r="5"/>
-              </g>
-            </svg>
-            <strong>One six-cycle</strong>
-          </div>
-          <div>
-            <svg viewBox="0 0 144 90" role="img" aria-label="Two triangles, each with three vertices, with no edge between them">
-              <path class="edges" d="M44 9 16 45 44 81 M100 9 128 45 100 81"/>
-              <path class="edges change added" d="M44 9V81 M100 9V81"/>
-              <g class="vertices">
-                <circle cx="16" cy="45" r="5"/><circle cx="44" cy="9" r="5"/>
-                <circle cx="100" cy="9" r="5"/><circle cx="128" cy="45" r="5"/>
-                <circle cx="100" cy="81" r="5"/><circle cx="44" cy="81" r="5"/>
-              </g>
-            </svg>
-            <strong>Two disjoint triangles</strong>
-          </div>
-        </div>
-        <p id="change-note">Remove the two dashed horizontal edges and add the two solid vertical edges. Each vertex keeps its degree.</p>
-      </figure>
+      <p>I built Graft to construct and explore finite graphs. It tracks connectivity, girth, and diameter as the graph changes.</p>
     </section>
     <section id="teaching" aria-labelledby="teaching-heading">
       <h2 id="teaching-heading">Teaching</h2>
