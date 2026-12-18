@@ -1,113 +1,94 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
-        <title>Anthony Schurle</title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="Personal website of Anthony Schurle, a Rice University student in mathematics and computer science interested in logic in computer science, finite model theory, and descriptive complexity.">
-        <meta name="author" content="Anthony Schurle">
-        <link rel="stylesheet" href="styles/style.css">
-    </head>
-    <body>
-        <header>
-            <h1>Anthony Schurle</h1>
-            <nav>
-                <ul>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#research">Research</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#notes">Notes & Solutions</a></li>
-                    <li><a href="assets/CV.pdf" target="_blank" rel="noopener">CV</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-        </header>
-
-        <main>
-            <section id="about">
-                <h2>About</h2>
-                <div class="about-container">
-                    <div class="about-content">
-                        <p>
-                            I’m a sophomore at Rice University studying mathematics and computer science. My interests lie at the interface of logic and theoretical computer science, with a particular current interest in descriptive complexity. I’m especially interested in perspectives on computation that arise from logic: not only what can be computed, but what can be expressed.
-                        </p>
-                        <p>
-                            My <a href="assets/CV.pdf" target="_blank" rel="noopener">CV is available here</a>.
-                        </p>
-                    </div>
-                    <div class="photo-frame">
-                        <img src="assets/PROFF_PHOTO.JPG" alt="Anthony Schurle">
-                    </div>
-                </div>
-
-                <blockquote>
-                    <p>"Thinking is learning all over again how to see, directing one's consciousness, making of every image a privileged place."</p>
-                    <footer>— Albert Camus</footer>
-                </blockquote>
-            </section>
-
-            <section id="research">
-                <h2 class="violet-accent">Research Interests</h2>
-                <p>
-                    My current interests are in logic in computer science, finite model theory, and descriptive complexity. More broadly, I am interested in structural approaches to theoretical computer science and in logical perspectives on computation.
-                </p>
-                <p class="section-note">
-                    Research notes, expository writing, and future publications will be added here as they become available.
-                </p>
-            </section>
-            
-            <section id="projects">
-                <h2 class="violet-accent">Projects</h2>
-                
-                <div class="project violet-border">
-                    <h3>Graft: Interactive Graph Theory Sandbox</h3>
-                    <p><em>JavaScript, SVG</em> | January 2026 – Present</p>
-                    <p>
-                        An interactive graph theory environment for constructing graphs and exploring structural properties. Supports dynamic computation of graph properties including degree sequences, connectivity, bipartiteness, and chromatic number. Designed for students testing constructions, instructors creating examples, and researchers prototyping conjectures.
-                    </p>
-                </div>
-
-                <div class="project violet-border">
-                    <h3>r2a: RISC-V Disassembler</h3>
-                    <p><em>Python, RISC-V</em> | Fall 2025</p>
-                    <p>
-                        Developed a formal specification for RISC-V instruction decoding using decision-tree optimization. Built a test harness to validate decoding correctness against reference instruction encodings.
-                    </p>
-                </div>
-
-                <div class="project violet-border">
-                    <h3>Epidemiological Transmission Mapping</h3>
-                    <p><em>Python</em> | Fall 2025</p>
-                    <p>
-                        Modeled bacterial infection spread as a complete weighted directed graph using genetic (Hamming distance) and epidemiological data. Implemented greedy algorithms to infer a rooted directed minimum spanning tree representing likely transmission pathways.
-                    </p>
-                </div>
-            </section>
-            
-            <section id="notes">
-                <h2 class="violet-accent">Notes & Solutions</h2>
-                <p>
-                    I am working through foundational texts in mathematics and theoretical computer science. As I prepare polished notes and solutions, I will post them here for others studying similar material.
-                </p>
-                
-                <h3>Current</h3>
-                <ul>
-                    <li><em>An Introduction to Mathematical Logic</em> by Herbert Enderton</li>
-                    <li><em>How to Prove It: A Structured Approach</em> by Daniel J. Velleman</li>
-                </ul>
-            </section>
-            
-            <section id="contact">
-                <h2>Contact</h2>
-                <p>I’m interested in conversations about logic in computer science, descriptive complexity, graph theory, and theoretical computer science.</p>
-                <p>Email: <a href="mailto:as556@rice.edu" target="_blank">as556@rice.edu</a></p>
-                <p>GitHub: <a href="https://github.com/anthony-schurle" target="_blank" rel="noopener">github.com/anthony-schurle</a></p>
-                <p>LinkedIn: <a href="https://www.linkedin.com/in/anthony-schurle/" target="_blank" rel="noopener">linkedin.com/in/anthony-schurle</a></p>
-            </section>
-        </main>
-
-        <footer>
-            <p>&copy; 2026 Anthony Schurle | Last updated: April 2026</p>
-        </footer>
-    </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anthony Schurle · Theoretical Computer Science</title>
+  <meta name="description" content="Anthony Schurle studies mathematics and computer science at Rice University. His interests include finite model theory, descriptive complexity, and structural graph theory.">
+  <meta name="author" content="Anthony Schurle">
+  <meta name="theme-color" content="#fcfbf8">
+  <link rel="canonical" href="https://www.anthonyschurle.com/">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="assets/fonts/Lora_400Regular.ttf" type="font/ttf" crossorigin>
+  <link rel="preload" as="font" href="assets/fonts/DMSans_400Regular.ttf" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+  <header id="about">
+    <div class="identity">
+      <h1>Anthony Schurle</h1>
+      <p class="field">Theoretical computer science</p>
+    </div>
+    <img class="portrait" src="assets/anthony-schurle.jpg" width="170" height="200" alt="Anthony Schurle">
+    <p class="intro">I’m an undergraduate at Rice University studying mathematics and computer science.</p>
+    <nav id="contact" aria-label="Contact and profiles">
+      <a href="mailto:as556@rice.edu">as556@rice.edu</a>
+      <a href="assets/CV.pdf" type="application/pdf">CV <span>(PDF)</span></a>
+      <a href="https://github.com/anthony-schurle">GitHub</a>
+    </nav>
+  </header>
+  <main>
+    <section id="research" aria-labelledby="interests-heading">
+      <h2 id="interests-heading">Research interests</h2>
+      <p>I’m interested in finite model theory, descriptive complexity, and structural graph theory. For a graph property like connectivity, how much expressive power does a logic need to define it? How hard is it to decide algorithmically?</p>
+    </section>
+    <section id="projects" aria-labelledby="graft">
+      <div class="heading-row">
+        <h2 id="graft">Graft</h2>
+        <a class="source" href="https://github.com/anthony-schurle/Graft" aria-label="Graft source on GitHub">Source on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <p>I built Graft to test examples from graph theory. Draw a graph, then add or remove an edge to see how its connectivity, girth, and diameter change.</p>
+      <figure>
+        <figcaption>Every vertex has degree two. Only the six-cycle is connected.</figcaption>
+        <input type="checkbox" id="differences" aria-controls="graphs" aria-describedby="change-note">
+        <label for="differences">Highlight changed edges</label>
+        <div class="graphs" id="graphs">
+          <div>
+            <svg viewBox="0 0 144 90" role="img" aria-label="One connected cycle of six vertices">
+              <path class="edges" d="M44 9 16 45 44 81 M100 9 128 45 100 81"/>
+              <path class="edges change removed" d="M44 9H100 M44 81H100"/>
+              <g class="vertices">
+                <circle cx="16" cy="45" r="5"/><circle cx="44" cy="9" r="5"/>
+                <circle cx="100" cy="9" r="5"/><circle cx="128" cy="45" r="5"/>
+                <circle cx="100" cy="81" r="5"/><circle cx="44" cy="81" r="5"/>
+              </g>
+            </svg>
+            <strong>One six-cycle</strong>
+          </div>
+          <div>
+            <svg viewBox="0 0 144 90" role="img" aria-label="Two triangles, each with three vertices, with no edge between them">
+              <path class="edges" d="M44 9 16 45 44 81 M100 9 128 45 100 81"/>
+              <path class="edges change added" d="M44 9V81 M100 9V81"/>
+              <g class="vertices">
+                <circle cx="16" cy="45" r="5"/><circle cx="44" cy="9" r="5"/>
+                <circle cx="100" cy="9" r="5"/><circle cx="128" cy="45" r="5"/>
+                <circle cx="100" cy="81" r="5"/><circle cx="44" cy="81" r="5"/>
+              </g>
+            </svg>
+            <strong>Two disjoint triangles</strong>
+          </div>
+        </div>
+        <p id="change-note">Remove the two dashed horizontal edges and add the two solid vertical edges. Each vertex keeps its degree.</p>
+      </figure>
+    </section>
+    <section id="teaching" aria-labelledby="teaching-heading">
+      <h2 id="teaching-heading">Teaching</h2>
+      <p>I’ve been a teaching assistant for two courses at Rice.</p>
+      <dl>
+        <div>
+          <dt><span>COMP 140</span> Computational Thinking</dt>
+          <dd>Fall 2025 and Fall 2026</dd>
+        </div>
+        <div>
+          <dt><span>COMP 182</span> Algorithmic Thinking</dt>
+          <dd>Spring 2026</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+  <footer>
+    <span>Anthony Schurle</span>
+    <a href="mailto:as556@rice.edu">as556@rice.edu</a>
+  </footer>
+</body>
 </html>

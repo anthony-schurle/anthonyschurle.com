@@ -1,0 +1,11 @@
+[Unit]
+Description=Check the main branch for a new website release
+
+[Timer]
+OnBootSec=60s
+OnUnitInactiveSec=2min
+AccuracySec=10s
+Unit=anthony-site.service
+
+[Install]
+WantedBy=timers.target

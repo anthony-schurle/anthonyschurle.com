@@ -1,0 +1,81 @@
+% !TeX program = xelatex
+% Build from the cv directory. See README.md at the project root.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.62in,bottom=0.52in,left=0.68in,right=0.68in]{geometry}
+\usepackage{fontspec,xcolor}
+\usepackage[unicode]{hyperref}
+\IfFileExists{../assets/fonts/DMSans_400Regular.ttf}{
+  \setmainfont{DMSans_400Regular.ttf}[Path=../assets/fonts/,BoldFont=DMSans_700Bold.ttf,ItalicFont=DMSans_400Regular_Italic.ttf]
+  \newfontfamily\displayfont{Lora_400Regular.ttf}[Path=../assets/fonts/]
+}{
+  \setmainfont{Latin Modern Sans}
+  \newfontfamily\displayfont{Latin Modern Roman}
+}
+\definecolor{ink}{HTML}{201E29}
+\definecolor{muted}{HTML}{504959}
+\definecolor{accent}{HTML}{56359A}
+\definecolor{hairline}{HTML}{CEC9D7}
+\hypersetup{pdftitle={Anthony Schurle | Curriculum Vitae},
+  pdfauthor={Anthony Schurle},pdfsubject={Theoretical computer science},
+  colorlinks=true,urlcolor=accent,linkcolor=accent}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\sectionline}[1]{%
+  \par\vspace{13pt}%
+  {\displayfont\fontsize{14.6}{17}\selectfont #1\par}%
+  \vspace{5pt}{\color{hairline}\hrule height 0.55pt}\vspace{6.6pt}}
+\newcommand{\entry}[2]{\noindent #1\hfill{\color{muted}\small #2}\par}
+\newcommand{\tagline}[1]{{\color{muted}#1\par}}
+\newcommand{\sep}{\hspace{.5em}{\color{accent}·}\hspace{.5em}}
+\newcommand{\subgap}{\par\vspace{4pt}}
+\begin{document}
+\color{ink}\fontsize{10.65}{14.6}\selectfont\raggedright
+{\displayfont\fontsize{27}{31}\selectfont Anthony Schurle}\hfill{\color{accent}\bfseries Theoretical computer science}\par
+\vspace{5pt}
+{\small
+\href{mailto:as556@rice.edu}{as556@rice.edu}\sep
+\href{https://www.anthonyschurle.com/}{anthonyschurle.com}\sep
+\href{https://github.com/anthony-schurle}{github.com/anthony-schurle}\hfill Houston, TX\par}
+
+\sectionline{Education}
+\entry{\textbf{Rice University}, Houston, TX}{Expected May 2028}
+Intended degrees\sep B.S. in Mathematics and B.A. in Computer Science\par
+\tagline{Cumulative GPA 3.78/4.00 as of December 17, 2026}
+
+\sectionline{Research interests and reading}
+Finite model theory\sep Descriptive complexity\sep Structural graph theory\par
+\subgap
+\entry{\textbf{Supervised reading in graph theory}, Rice University}{Aug. 2026 – present}
+\textbf{Independent study in logic}\sep Herbert Enderton, \textit{An Introduction to Mathematical Logic}.\par
+
+\sectionline{Teaching experience}
+\textbf{Teaching assistant}, Rice University\par
+\entry{COMP 140\sep Computational Thinking}{Fall 2025 and Fall 2026}
+\entry{COMP 182\sep Algorithmic Thinking}{Spring 2026}
+
+\sectionline{Selected projects}
+\entry{\href{https://github.com/anthony-schurle/Graft}{\textbf{Graft}}\sep Interactive graph editor}{JavaScript, SVG}
+Built a browser tool for constructing graphs and testing examples. The editor updates connectivity, girth, diameter, and degree statistics after each edit and exports figures in SVG and PNG formats.\par
+\subgap
+\entry{\textbf{Epidemiological transmission mapping}}{Python}
+Weighted directed edges by Hamming distance between genetic sequences. Implemented Edmonds’ algorithm to find a minimum-weight rooted arborescence.\par
+
+\sectionline{Selected coursework}
+\newcommand{\termrow}[2]{\makebox[6.8em][l]{\textbf{#1}}#2\par}
+\termrow{Fall 2026}{Automata, Formal Languages, and Computability (COMP~481)}
+\termrow{}{Reasoning About Algorithms (COMP~382), Introduction to Analysis I (MATH~321)}
+\termrow{}{Abstract Algebra I (MATH~356)}
+\subgap
+\termrow{Spring 2026}{General Topology (MATH~443), Graph Theory (MATH~468)}
+\termrow{}{Honors Linear Algebra (MATH~354), Number Theory (MATH~365)}
+
+\sectionline{Honors and awards}
+\entry{\textbf{President’s Honor Roll}, Rice University}{Fall 2025}
+\entry{\textbf{Trustee Distinguished Academic Scholarship}, Rice University}{April 2024}
+
+\sectionline{Technical skills}
+\textbf{Languages}\sep Python, C, Java, JavaScript, SQL, RISC-V assembly, x86-64 assembly\par
+\textbf{Tools}\sep LaTeX, Git, GitHub, Docker, Linux, Blender\par
+\end{document}

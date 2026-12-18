@@ -1,0 +1,24 @@
+[Unit]
+Description=Update Anthony Schurle's static website from GitHub
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=anthony-site
+Group=anthony-site
+StateDirectory=anthony-site
+StateDirectoryMode=0755
+ExecStart=/usr/bin/python3 -I /usr/local/lib/anthony-site/sync.py
+TimeoutStartSec=150
+UMask=0022
+NoNewPrivileges=true
+CapabilityBoundingSet=
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
