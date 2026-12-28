@@ -1,0 +1,147 @@
+% Anthony Schurle | Curriculum vitae
+% Compile with pdfLaTeX. All typography and artwork are included below.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,left=.68in,right=.68in,top=.60in,bottom=.53in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{charter}
+\usepackage[scaled=.94]{helvet}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,tikz}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{
+  pdftitle={Anthony Schurle | Curriculum Vitae},
+  pdfauthor={Anthony Schurle},
+  pdfsubject={Mathematics and Computer Science, Rice University},
+  pdfdisplaydoctitle=true
+}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+
+% Colors and typography
+\definecolor{ink}{HTML}{1C1A2A}
+\definecolor{heading}{HTML}{332C62}
+\definecolor{violet}{HTML}{6741C1}
+\definecolor{muted}{HTML}{504D64}
+\definecolor{rulecolor}{HTML}{B7ABD9}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\newcommand{\sectiontitle}[1]{%
+  \par\addvspace{10pt}%
+  {\sffamily\bfseries\fontsize{10.35}{12}\selectfont\color{heading}%
+   \textls[67]{\MakeUppercase{#1}}\hspace{9pt}%
+   {\color{rulecolor}\leaders\hrule height 3.6pt depth -3.05pt\hfill}\kern0pt\par}%
+  \nobreak\vspace{4.5pt}}
+\newcommand{\meta}[1]{{\color{muted}\sffamily\fontsize{9.6}{11}\selectfont #1}}
+\newcommand{\entry}[2]{\noindent\textbf{#1}\hfill\meta{#2}\par}
+\newcommand{\gap}{\par\vspace{5pt}}
+\newcommand{\sep}{{\color{violet}\enspace\textperiodcentered\enspace}}
+\newcommand{\contactsep}{\hfill{\color{violet}\textperiodcentered}\hfill}
+\newcommand{\course}[2]{\makebox[54pt][l]{\meta{#1}}#2}
+\newcommand{\point}[1]{%
+  \par\hangindent=11pt\hangafter=1%
+  \makebox[11pt][l]{\color{violet}\textbullet}#1\par}
+\newcommand{\studyhead}[1]{{\color{heading}\bfseries #1}}
+
+% A small graph echoes the portfolio's network illustration.
+\newcommand{\graphmark}{%
+  \begin{tikzpicture}[x=1pt,y=1pt,baseline=6pt]
+    \coordinate (a) at (0,8);
+    \coordinate (b) at (11,22);
+    \coordinate (c) at (15,1);
+    \coordinate (d) at (27,13);
+    \coordinate (e) at (40,24);
+    \coordinate (f) at (44,4);
+    \draw[rulecolor,line width=.7pt]
+      (a)--(b)--(c)--(a)--(d)--(b)--(e)--(f)--(d)--(e)
+      (c)--(d) (c)--(f);
+    \foreach \v in {a,c,e,f} \fill[heading] (\v) circle (2.05pt);
+    \foreach \v in {b,d} \fill[violet] (\v) circle (2.5pt);
+  \end{tikzpicture}}
+
+\begin{document}
+\raggedright\color{ink}\fontsize{10.65}{13.15}\selectfont
+
+% Contact
+{\sffamily\bfseries\fontsize{29}{30}\selectfont
+  \textls[-32]{Anthony Schurle}\kern1pt%
+  \tikz[baseline=0pt]\fill[violet] (0,2.3pt) circle (2.45pt);}%
+\hfill\raisebox{4pt}{\sffamily\fontsize{9}{11}\selectfont\color{muted}%
+  \textls[95]{CURRICULUM VITAE}}\hspace{15pt}\graphmark\par
+\vspace{6pt}
+{\sffamily\fontsize{10}{12}\selectfont
+  Houston, TX\contactsep
+  \href{mailto:as556@rice.edu}{as556@rice.edu}\contactsep
+  \href{https://www.anthonyschurle.com}{anthonyschurle.com}\contactsep
+  \href{https://github.com/anthony-schurle}{github.com/anthony-schurle}\par}
+
+\sectiontitle{Education}
+\entry{Rice University, \normalfont Houston, TX}{Expected May 2028}
+B.A. in Mathematics and B.S. in Computer Science\hfill
+Cumulative GPA 3.71/4.00 through Fall 2026\par
+\textit{Research interests}\enspace Structural graph theory, finite model theory, and descriptive complexity
+
+\sectiontitle{Research and directed reading}
+\entry{Structural Graph Theory and Algorithms}{August 2026--Present}
+\textit{Undergraduate research with Prof. Illya V. Hicks, Rice University}%
+\hfill\meta{CMOR 491\sep Spring 2027}\par
+\point{Develop graph algorithms and analyze their correctness and worst-case running times.}
+\point{Began with a directed reading on Diestel and Oum's tangle--tree duality for abstract separation systems.}
+\gap
+\entry{Complexity Theory (COMP 490)}{Spring 2027\sep In progress}
+\textit{Directed reading with Prof. Moshe Vardi, Rice University}
+
+\sectiontitle{Teaching}
+\textbf{Teaching Assistant}, George R. Brown School of Engineering and Computing, Rice University\par
+\course{COMP 140}{Computational Thinking}\hfill\meta{Fall 2025 and Fall 2026}\par
+\course{COMP 182}{Algorithmic Thinking}\hfill\meta{Spring 2026}
+
+\sectiontitle{Selected projects}
+\entry{Graft\sep \href{https://github.com/anthony-schurle/Graft}{\normalfont\color{violet}\sffamily\fontsize{9.6}{11}\selectfont Source code}}{JavaScript, SVG, TikZ}
+Built an interactive graph editor that computes exact chromatic numbers and checks connectivity. Added live
+degree distributions and exports for vertex and edge sets, adjacency matrices, and LaTeX/TikZ diagrams.
+\gap
+\entry{8-Bit CPU Design and Testing}{KiCad, digital logic}
+Designed an 8-bit CPU in KiCad, built it on breadboards with logic chips, and bench-tested its logic signals.
+\gap
+\entry{Home Server Infrastructure}{Ubuntu Linux, Docker, ZFS}
+Host personal applications in Docker containers on Ubuntu servers and manage storage with ZFS. Configured Docker networks, DNS, a reverse proxy, VPN access, and firewall rules.
+\gap
+\entry{Epidemiological Transmission Mapping}{Python}
+Modeled bacterial transmission as a directed graph with edge weights based on Hamming distance. Implemented Edmonds' algorithm to find a minimum-weight spanning arborescence for a given root.
+
+\sectiontitle{Selected coursework}
+\vspace{-7pt}
+\begin{minipage}[t]{.465\linewidth}
+  \setlength{\parskip}{.55pt}
+  \raggedright\studyhead{Completed}\par
+  \course{COMP 481}{Automata and Computability}\par
+  \course{COMP 382}{Reasoning About Algorithms}\par
+  \course{MATH 468}{Graph Theory}\par
+  \course{MATH 443}{General Topology}\par
+  \course{MATH 356}{Abstract Algebra I}\par
+  \course{MATH 354}{Honors Linear Algebra}
+\end{minipage}\hfill%
+\begin{minipage}[t]{.505\linewidth}
+  \raggedright\studyhead{In progress\sep Spring 2027}\par
+  \course{COMP 409}{Logic in Computer Science and AI}\par
+  \course{MATH 357}{Abstract Algebra II}\par
+  \course{COMP 312}{Introduction to Programming Languages}\par
+  \course{COMP 303}{AI-Assisted Software Development}\par
+  \vspace{3.3pt}
+  \studyhead{Independent study}\par
+  Mathematical Logic (Enderton)
+\end{minipage}\par
+
+\sectiontitle{Honors}
+\entry{President's Honor Roll, \normalfont Rice University}{Fall 2025}
+\entry{Trustee Distinguished Academic Scholarship, \normalfont Rice University}{April 2024}
+
+\sectiontitle{Technical skills}
+\textbf{Programming}\enspace Python, C, Java, JavaScript, SQL, RISC-V and x86-64 assembly\par
+\textbf{Tools}\enspace Git, GitHub, Ubuntu Linux, Docker, ZFS, KiCad, SVG, LaTeX, TikZ, Blender
+\end{document}

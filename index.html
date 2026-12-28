@@ -1,113 +1,222 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
-        <title>Anthony Schurle</title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="Personal website of Anthony Schurle, a Rice University student in mathematics and computer science interested in logic in computer science, finite model theory, and descriptive complexity.">
-        <meta name="author" content="Anthony Schurle">
-        <link rel="stylesheet" href="styles/style.css">
-    </head>
-    <body>
-        <header>
-            <h1>Anthony Schurle</h1>
-            <nav>
-                <ul>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#research">Research</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#notes">Notes & Solutions</a></li>
-                    <li><a href="assets/CV.pdf" target="_blank" rel="noopener">CV</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-        </header>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Anthony Schurle">
+  <meta name="theme-color" content="#0f0f15">
+  <meta name="description" content="Anthony Schurle studies mathematics and computer science at Rice University. Explore his graph algorithms research, engineering projects, teaching, and CV.">
+  <title>Anthony Schurle | Mathematics &amp; Computer Science</title>
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" href="assets/fonts/Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/Inter_400Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="styles/style.css">
+  <script src="scripts/graph.js" defer></script>
+  <script src="scripts/site.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbol-bank" aria-hidden="true">
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.26.8-.56v-2.26c-3.27.71-3.96-1.4-3.96-1.4-.54-1.35-1.31-1.71-1.31-1.71-1.07-.73.08-.72.08-.72 1.18.08 1.8 1.21 1.8 1.21 1.05 1.79 2.75 1.27 3.42.97.11-.76.41-1.28.74-1.58-2.61-.29-5.35-1.3-5.35-5.8 0-1.28.46-2.33 1.21-3.15-.12-.29-.52-1.48.11-3.11 0 0 .99-.31 3.23 1.2A11.3 11.3 0 0 1 12 6.11c1 0 2 .13 2.94.39 2.23-1.51 3.22-1.2 3.22-1.2.64 1.63.24 2.82.12 3.11.75.82 1.2 1.87 1.2 3.15 0 4.51-2.75 5.5-5.36 5.79.42.37.8 1.08.8 2.18v3.31c0 .31.21.67.81.56A11.7 11.7 0 0 0 12 .6Z"/>
+    </symbol>
+    <symbol id="mail" viewBox="0 0 24 24">
+      <rect x="2" y="4.5" width="20" height="15" rx="2.6"/>
+      <path d="m3 6 7.8 6.2a2 2 0 0 0 2.4 0L21 6"/>
+    </symbol>
+    <symbol id="file" viewBox="0 0 24 24">
+      <path d="M13.5 2H6.1A2.1 2.1 0 0 0 4 4.1v15.8A2.1 2.1 0 0 0 6.1 22h11.8a2.1 2.1 0 0 0 2.1-2.1V8.5z"/>
+      <path d="M13.5 2v5.3a1.2 1.2 0 0 0 1.2 1.2H20M8.2 12.4h7.6M8.2 16.4H14"/>
+    </symbol>
+    <symbol id="copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="13" height="13" rx="2.2"/>
+      <path d="M15.5 5V4.6a2 2 0 0 0-2-2H4.6a2 2 0 0 0-2 2v8.9a2 2 0 0 0 2 2H5"/>
+    </symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5.4 5.5L20 6.8"/></symbol>
+  </svg>
 
-        <main>
-            <section id="about">
-                <h2>About</h2>
-                <div class="about-container">
-                    <div class="about-content">
-                        <p>
-                            I’m a sophomore at Rice University studying mathematics and computer science. My interests lie at the interface of logic and theoretical computer science, with a particular current interest in descriptive complexity. I’m especially interested in perspectives on computation that arise from logic: not only what can be computed, but what can be expressed.
-                        </p>
-                        <p>
-                            My <a href="assets/CV.pdf" target="_blank" rel="noopener">CV is available here</a>.
-                        </p>
-                    </div>
-                    <div class="photo-frame">
-                        <img src="assets/PROFF_PHOTO.JPG" alt="Anthony Schurle">
-                    </div>
-                </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="header">
+    <div class="wrap nav-bar">
+      <a class="monogram" href="#about" aria-label="Anthony Schurle, home">AS<span></span></a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#about" aria-current="location">About</a>
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#education">Education</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="cv-link" href="assets/CV.pdf" target="_blank" rel="noopener" aria-label="View CV (PDF opens in a new tab)">
+          <svg aria-hidden="true" class="icon"><use href="#file"/></svg>View CV
+        </a>
+        <button id="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
 
-                <blockquote>
-                    <p>"Thinking is learning all over again how to see, directing one's consciousness, making of every image a privileged place."</p>
-                    <footer>— Albert Camus</footer>
-                </blockquote>
-            </section>
+  <main id="main" class="wrap">
+    <section class="intro" id="about" aria-labelledby="name">
+      <div class="bio">
+        <h1 id="name">Anthony<br>Schurle<span class="period" aria-hidden="true">.</span></h1>
+        <p>I’m an undergraduate at <strong>Rice University</strong> studying mathematics and computer science. My interests include structural graph theory, finite model theory, and descriptive complexity.</p>
+        <div class="profile-links">
+          <a href="mailto:as556@rice.edu">
+            <svg class="icon" aria-hidden="true"><use href="#mail"/></svg>as556@rice.edu
+          </a>
+          <a href="https://github.com/anthony-schurle" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub
+          </a>
+        </div>
+      </div>
+      <figure class="graph-figure">
+        <div class="graph-field">
+          <div class="graph-grid" aria-hidden="true"></div>
+          <canvas id="graph" tabindex="0" role="img" aria-label="A three-dimensional toroidal graph with highlighted vertices. Drag or use the arrow keys to rotate. Press Home to reset.">
+            A toroidal graph composed of connected rings.
+          </canvas>
+          <noscript><img class="graph-still" src="assets/torus.svg" alt="A toroidal graph with highlighted vertices"></noscript>
+        </div>
+        <figcaption class="graph-hint">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M8.1 12V5.8a1.5 1.5 0 0 1 3 0v5.1-7.1a1.5 1.5 0 1 1 3 0v7.1-5.3a1.5 1.5 0 0 1 3 0v6.1-3.5a1.5 1.5 0 0 1 3 0v6.5c0 4.2-2.4 7.1-6.4 7.1H13c-2.2 0-3.8-.7-5.2-2.5L3 13.1a1.65 1.65 0 0 1 2.4-2.2l2.7 2.6Z"/>
+          </svg>
+          <span class="drag-text">Drag to rotate</span><span class="keys-text">Arrow keys to rotate · Home to reset</span>
+        </figcaption>
+      </figure>
+    </section>
 
-            <section id="research">
-                <h2 class="violet-accent">Research Interests</h2>
-                <p>
-                    My current interests are in logic in computer science, finite model theory, and descriptive complexity. More broadly, I am interested in structural approaches to theoretical computer science and in logical perspectives on computation.
-                </p>
-                <p class="section-note">
-                    Research notes, expository writing, and future publications will be added here as they become available.
-                </p>
-            </section>
-            
-            <section id="projects">
-                <h2 class="violet-accent">Projects</h2>
-                
-                <div class="project violet-border">
-                    <h3>Graft: Interactive Graph Theory Sandbox</h3>
-                    <p><em>JavaScript, SVG</em> | January 2026 – Present</p>
-                    <p>
-                        An interactive graph theory environment for constructing graphs and exploring structural properties. Supports dynamic computation of graph properties including degree sequences, connectivity, bipartiteness, and chromatic number. Designed for students testing constructions, instructors creating examples, and researchers prototyping conjectures.
-                    </p>
-                </div>
+    <section class="section split" id="research" aria-labelledby="research-title">
+      <h2 id="research-title">Research</h2>
+      <div class="entries">
+        <article>
+          <div class="entry-head">
+            <h3>Structural Graph Theory and Algorithms</h3>
+            <p class="date">Aug 2026 – Present</p>
+          </div>
+          <p class="byline">Undergraduate research with <strong>Prof. Illya V. Hicks</strong></p>
+          <p>I develop graph algorithms and analyze their correctness and worst-case running times. This work grew out of a directed reading on Diestel and Oum’s tangle–tree duality for abstract separation systems.</p>
+          <p class="note date"><span class="course-code">CMOR 491</span> · Spring 2027 research credit</p>
+        </article>
+        <article>
+          <div class="entry-head">
+            <h3>Complexity Theory <span class="course-code">COMP 490</span></h3>
+            <p class="date">Spring 2027 · In progress</p>
+          </div>
+          <p class="byline">Directed reading with <strong>Prof. Moshe Vardi</strong></p>
+        </article>
+      </div>
+    </section>
 
-                <div class="project violet-border">
-                    <h3>r2a: RISC-V Disassembler</h3>
-                    <p><em>Python, RISC-V</em> | Fall 2025</p>
-                    <p>
-                        Developed a formal specification for RISC-V instruction decoding using decision-tree optimization. Built a test harness to validate decoding correctness against reference instruction encodings.
-                    </p>
-                </div>
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <div class="projects">
+        <article>
+          <div class="project-art"><img src="assets/graft.svg" width="560" height="248" alt="A diagram of connected vertices with one being moved in a graph editor" loading="lazy"></div>
+          <div class="project-heading">
+            <h3>Graft</h3>
+            <a class="repo" href="https://github.com/anthony-schurle/Graft" target="_blank" rel="noopener noreferrer" aria-label="View Graft source on GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>Source</a>
+          </div>
+          <p class="tools">JavaScript, SVG, TikZ</p>
+          <p>I built a graph editor that computes exact chromatic numbers, checks connectivity, and updates degree distributions as you edit. It exports vertex and edge sets, adjacency matrices, and LaTeX/TikZ diagrams.</p>
+        </article>
+        <article>
+          <div class="project-art"><img src="assets/cpu.svg" width="560" height="248" alt="Isometric illustration of a digital logic chip and its pins" loading="lazy"></div>
+          <div class="project-heading"><h3>8-Bit CPU Design and Testing</h3></div>
+          <p class="tools">KiCad, digital logic</p>
+          <p>I designed an 8-bit CPU in KiCad and assembled it on breadboards using logic chips. I checked the processor’s logic signals with bench test equipment.</p>
+        </article>
+        <article>
+          <div class="project-art"><img src="assets/servers.svg" width="560" height="248" alt="Isometric illustration of a stack of servers" loading="lazy"></div>
+          <div class="project-heading"><h3>Home Server Infrastructure</h3></div>
+          <p class="tools">Ubuntu Linux, Docker, ZFS</p>
+          <p>I run personal applications in Docker containers on Ubuntu servers and manage storage with ZFS. I configured Docker networks, DNS, a reverse proxy, VPN access, and firewall rules.</p>
+        </article>
+        <article>
+          <div class="project-art"><img src="assets/mapping.svg" width="560" height="248" alt="A directed graph with a rooted spanning tree highlighted in violet" loading="lazy"></div>
+          <div class="project-heading"><h3>Epidemiological Transmission Mapping</h3></div>
+          <p class="tools">Python, Edmonds’ algorithm</p>
+          <p>I modeled bacterial transmission as a directed graph, using Hamming distance to weight the edges. I implemented Edmonds’ algorithm to find a minimum-weight directed spanning tree for a given root.</p>
+        </article>
+      </div>
+    </section>
 
-                <div class="project violet-border">
-                    <h3>Epidemiological Transmission Mapping</h3>
-                    <p><em>Python</em> | Fall 2025</p>
-                    <p>
-                        Modeled bacterial infection spread as a complete weighted directed graph using genetic (Hamming distance) and epidemiological data. Implemented greedy algorithms to infer a rooted directed minimum spanning tree representing likely transmission pathways.
-                    </p>
-                </div>
-            </section>
-            
-            <section id="notes">
-                <h2 class="violet-accent">Notes & Solutions</h2>
-                <p>
-                    I am working through foundational texts in mathematics and theoretical computer science. As I prepare polished notes and solutions, I will post them here for others studying similar material.
-                </p>
-                
-                <h3>Current</h3>
-                <ul>
-                    <li><em>An Introduction to Mathematical Logic</em> by Herbert Enderton</li>
-                    <li><em>How to Prove It: A Structured Approach</em> by Daniel J. Velleman</li>
-                </ul>
-            </section>
-            
-            <section id="contact">
-                <h2>Contact</h2>
-                <p>I’m interested in conversations about logic in computer science, descriptive complexity, graph theory, and theoretical computer science.</p>
-                <p>Email: <a href="mailto:as556@rice.edu" target="_blank">as556@rice.edu</a></p>
-                <p>GitHub: <a href="https://github.com/anthony-schurle" target="_blank" rel="noopener">github.com/anthony-schurle</a></p>
-                <p>LinkedIn: <a href="https://www.linkedin.com/in/anthony-schurle/" target="_blank" rel="noopener">linkedin.com/in/anthony-schurle</a></p>
-            </section>
-        </main>
+    <section class="section split" id="teaching" aria-labelledby="teaching-title">
+      <h2 id="teaching-title">Teaching</h2>
+      <div>
+        <h3>Teaching Assistant</h3>
+        <p class="byline">George R. Brown School of Engineering and Computing, Rice University</p>
+        <dl class="rows">
+          <div><dt><span class="course-code">COMP 140</span> Computational Thinking</dt><dd class="date">Fall 2025 &amp; Fall 2026</dd></div>
+          <div><dt><span class="course-code">COMP 182</span> Algorithmic Thinking</dt><dd class="date">Spring 2026</dd></div>
+        </dl>
+      </div>
+    </section>
 
-        <footer>
-            <p>&copy; 2026 Anthony Schurle | Last updated: April 2026</p>
-        </footer>
-    </body>
+    <section class="section split" id="education" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <div>
+        <div class="entry-head">
+          <h3>Rice University</h3>
+          <p class="date">Expected May 2028</p>
+        </div>
+        <p class="byline">B.A. in Mathematics and B.S. in Computer Science</p>
+        <p class="school-location">Houston, TX</p>
+        <h4>Honors</h4>
+        <dl class="rows honors">
+          <div><dt>President’s Honor Roll</dt><dd class="date">Fall 2025</dd></div>
+          <div><dt>Trustee Distinguished Academic Scholarship</dt><dd class="date">April 2024</dd></div>
+        </dl>
+        <details id="coursework">
+          <summary>Coursework<span class="disclosure" aria-hidden="true"></span></summary>
+          <div class="course-groups">
+            <div>
+              <h5>Completed</h5>
+              <ul>
+                <li><span>COMP 481</span>Automata and Computability</li>
+                <li><span>COMP 382</span>Reasoning About Algorithms</li>
+                <li><span>MATH 468</span>Graph Theory</li>
+                <li><span>MATH 443</span>General Topology</li>
+                <li><span>MATH 365</span>Number Theory</li>
+                <li><span>MATH 356</span>Abstract Algebra I</li>
+                <li><span>MATH 354</span>Honors Linear Algebra</li>
+                <li><span>MATH 321</span>Introduction to Analysis I</li>
+                <li><span>COMP 215</span>Introduction to Program Design</li>
+                <li><span>COMP 222</span>Introduction to Computer Organization</li>
+                <li><span>STAT 311</span>Honors Statistics</li>
+              </ul>
+            </div>
+            <div>
+              <h5>In progress · Spring 2027</h5>
+              <ul>
+                <li><span>COMP 409</span>Logic in Computer Science and AI</li>
+                <li><span>MATH 357</span>Abstract Algebra II</li>
+                <li><span>COMP 312</span>Introduction to Programming Languages</li>
+                <li><span>COMP 303</span>AI-Assisted Software Development</li>
+              </ul>
+              <h5>Independent study</h5>
+              <p>Mathematical Logic (Enderton)</p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap" id="contact">
+    <div class="foot-inner">
+      <a href="#about" class="top-link">Anthony Schurle<span class="period" aria-hidden="true">.</span></a>
+      <div class="foot-links">
+        <span class="email-group">
+          <a href="mailto:as556@rice.edu">as556@rice.edu</a>
+          <button type="button" class="copy" aria-label="Copy email address" title="Copy email address" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#copy"/></svg>
+          </button>
+          <span class="copy-status" role="status"></span>
+        </span>
+        <a href="https://github.com/anthony-schurle" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="assets/CV.pdf" download>Download CV</a>
+      </div>
+    </div>
+  </footer>
+</body>
 </html>
